@@ -1,0 +1,33 @@
+# Example config for FraudGT on the IBM AML HI-Small dataset.
+# Set model.use_rmp / use_port_numbering / use_ego_id to select a
+# variant (see Section 9):
+#   FraudGT         : all three false
+#   FraudGT+RMP     : use_rmp true
+#   FraudGT+Ports   : use_port_numbering true
+#   Multi-FraudGT   : all three true
+
+out_dir: ./results/HI-Small/fraudGT
+
+dataset:
+  dir: ./data                # directory holding HI-Small.csv
+  name: HI-Small             # CSV basename without extension
+
+model:
+  hidden_dim: 64             # default, not specified in paper
+  num_layers: 2              # default, not specified in paper
+  num_heads: 4               # default, not specified in paper
+  dropout: 0.1               # default, not specified in paper
+  use_rmp: false
+  use_port_numbering: false
+  use_ego_id: false
+
+train:
+  batch_size: 512            # default, not specified in paper
+  lr: 0.001                  # default, not specified in paper
+  weight_decay: 0.0
+  epochs: 50                 # default, not specified in paper
+  fan_out: [10, 5]           # per Section 4.4 starting recommendation
+  loss: weighted_ce          # or "focal"
+  focal_alpha: 0.75
+  focal_gamma: 2.0
+  early_stop_patience: 10    # default, not specified in paper

@@ -1,0 +1,32 @@
+# Personal / Claude Code settings
+.claude/
+
+# Data & experiment outputs (only the top-level ./data and ./results
+# directories — do NOT exclude the fraudGT/data source package).
+/data/
+/results/
+*.pt
+*.ckpt
+*.processed.pt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.eggs/
+*.egg-info/
+build/
+dist/
+
+# Notebook
+.ipynb_checkpoints/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
